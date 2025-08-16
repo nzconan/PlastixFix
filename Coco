@@ -1,0 +1,106 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      {/* Header */}
+      <header className="bg-white shadow-md sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl font-bold text-blue-600">PlasticFix</h1>
+          <nav className="space-x-6">
+            <a href="#services" className="hover:text-blue-600">Services</a>
+            <a href="#portfolio" className="hover:text-blue-600">Portfolio</a>
+            <a href="#about" className="hover:text-blue-600">About</a>
+            <a href="#contact" className="hover:text-blue-600">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-blue-600 to-blue-400 text-white py-32 px-6 text-center">
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-6xl font-bold mb-4"
+        >
+          Plastic Welding & Repair Solutions
+        </motion.h2>
+        <p className="max-w-2xl mx-auto mb-8 text-lg">
+          Professional polyethylene pipe welding, plastic repair, and maintenance services — built to last.
+        </p>
+        <Button className="text-lg px-8 py-4" asChild>
+          <a href="#contact">Get a Quote</a>
+        </Button>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="max-w-6xl mx-auto px-6 py-24">
+        <h3 className="text-3xl font-bold text-center mb-12">Our Services</h3>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { title: "Plastic Welding", desc: "High-quality polyethylene welding for pipes, fittings, and more." },
+            { title: "Plastic Repairs", desc: "Durable repairs for cracks, leaks, and damaged components." },
+            { title: "Maintenance", desc: "Inspection and upkeep services to keep your systems reliable." },
+          ].map((service, i) => (
+            <Card key={i} className="shadow-lg rounded-2xl">
+              <CardContent className="p-6 text-center">
+                <h4 className="text-xl font-semibold mb-2">{service.title}</h4>
+                <p className="text-gray-600">{service.desc}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section id="portfolio" className="bg-gray-100 py-24 px-6">
+        <h3 className="text-3xl font-bold text-center mb-12">Portfolio</h3>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {["pipe-repair.jpg", "plastic-weld.jpg", "maintenance.jpg"].map((img, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ scale: 1.05 }}
+              className="rounded-2xl overflow-hidden shadow-md"
+            >
+              <img src={`/${img}`} alt="Project" className="w-full h-60 object-cover" />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="max-w-4xl mx-auto px-6 py-24 text-center">
+        <h3 className="text-3xl font-bold mb-6">About PlasticFix</h3>
+        <p className="text-gray-700 text-lg leading-relaxed">
+          At PlasticFix, we specialise in polyethylene welding and plastic repairs for infrastructure and commercial projects. With years of hands-on experience, we bring precision, durability, and reliability to every job — ensuring your systems run smoothly and efficiently.
+        </p>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-blue-600 text-white py-24 px-6 text-center">
+        <h3 className="text-3xl font-bold mb-6">Contact Us</h3>
+        <p className="mb-8">Ready to discuss your project? Get in touch today.</p>
+        <a href="mailto:info@plasticfix.co.nz" className="bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-gray-200">
+          Email Us
+        </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-400 text-center py-6">
+        <p>© {new Date().getFullYear()} PlasticFix. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+
+I’ve set up a modern portfolio-style site for PlasticFix with sections for services, portfolio, about, and contact.
+
+For the domain name, I suggest:
+👉 plasticfix.co.nz (professional and available for New Zealand customers)
+
+Would you like me to also guide you through registering the domain and hosting the site, so it’s live on the web?
+
